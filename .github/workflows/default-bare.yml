@@ -145,6 +145,14 @@ jobs:
           journalctl -xe -l --no-pager | tail -200
         if: ${{ always() }}
         continue-on-error: true
+      - name: After script - files
+        run: |
+          set -x
+          sudo ls -l /etc/audit/
+          sudo ls -l /var/run/
+          sudo ls -l /var/log/audit/
+        if: ${{ always() }}
+        continue-on-error: true
       - name: After script - rules
         run: |
           set -x
@@ -165,7 +173,7 @@ jobs:
       - name: After script - rsyslog
         run: |
           set -x
-          cat /etc/rsyslog.d/30-audispd.conf
+          cat /etc/rsyslog.d/30-audispd.conf || true
           sudo cat /etc/audisp/plugins.d/syslog.conf || true
           sudo cat /etc/audit/plugins.d/syslog.conf || true
           sleep 60
